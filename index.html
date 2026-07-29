@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLARIS — Interactive Solar System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+ 
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">INITIALIZING SOLAR SYSTEM<span class="dots">...</span></div>
+    </div>
+ 
+    <header class="header">
+        <div class="logo">⬡ SOLARIS</div>
+        <div class="header-info">
+            <span class="live-dot"></span>
+            <span>LIVE SIMULATION</span>
+        </div>
+        <div class="speed-control">
+            <label>ORBIT SPEED</label>
+            <input type="range" id="speedSlider" min="0.1" max="5" step="0.1" value="1">
+            <span id="speedVal">1x</span>
+        </div>
+    </header>
+ 
+    <main class="space" id="space">
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+ 
+        <div class="solar-system" id="solarSystem">
+ 
+            <div class="sun" id="sun">
+                <div class="sun-core"></div>
+                <div class="sun-glow"></div>
+                <div class="sun-flare f1"></div>
+                <div class="sun-flare f2"></div>
+                <div class="sun-flare f3"></div>
+                <div class="sun-label">SOL</div>
+            </div>
+ 
+            <div class="orbit orbit-mercury">
+                <div class="planet-wrap">
+                    <div class="planet mercury" data-name="Mercury" data-distance="57.9M km" data-period="88 days" data-temp="430°C" data-moons="0" data-fact="Smallest planet in our solar system">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-venus">
+                <div class="planet-wrap">
+                    <div class="planet venus" data-name="Venus" data-distance="108.2M km" data-period="225 days" data-temp="465°C" data-moons="0" data-fact="Hottest planet — hotter than Mercury!">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                        <div class="planet-atmosphere"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-earth">
+                <div class="planet-wrap">
+                    <div class="planet earth" data-name="Earth" data-distance="149.6M km" data-period="365 days" data-temp="15°C" data-moons="1" data-fact="Only known planet with life">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                        <div class="planet-atmosphere"></div>
+                        <div class="moon-orbit">
+                            <div class="moon"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-mars">
+                <div class="planet-wrap">
+                    <div class="planet mars" data-name="Mars" data-distance="227.9M km" data-period="687 days" data-temp="-63°C" data-moons="2" data-fact="The Red Planet — home of Olympus Mons">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-jupiter">
+                <div class="planet-wrap">
+                    <div class="planet jupiter" data-name="Jupiter" data-distance="778.5M km" data-period="12 years" data-temp="-108°C" data-moons="95" data-fact="Largest planet — Great Red Spot is a 400yr old storm">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                        <div class="storm"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-saturn">
+                <div class="planet-wrap">
+                    <div class="planet saturn" data-name="Saturn" data-distance="1.43B km" data-period="29 years" data-temp="-139°C" data-moons="146" data-fact="Its rings are made of ice and rock particles">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                        <div class="saturn-ring"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-uranus">
+                <div class="planet-wrap">
+                    <div class="planet uranus" data-name="Uranus" data-distance="2.87B km" data-period="84 years" data-temp="-197°C" data-moons="28" data-fact="Rotates on its side — unique 98° axial tilt">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="orbit orbit-neptune">
+                <div class="planet-wrap">
+                    <div class="planet neptune" data-name="Neptune" data-distance="4.50B km" data-period="165 years" data-temp="-201°C" data-moons="16" data-fact="Strongest winds in the solar system — 2,100 km/h">
+                        <div class="planet-surface"></div>
+                        <div class="planet-shine"></div>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="asteroid-belt" id="asteroidBelt"></div>
+        </div>
+    </main>
+ 
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" id="closeBtn">✕</button>
+        <div class="info-planet-icon" id="infoPlanetIcon"></div>
+        <h2 class="info-name" id="infoName"></h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">DISTANCE FROM SUN</span>
+                <span class="info-value" id="infoDistance"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">ORBITAL PERIOD</span>
+                <span class="info-value" id="infoPeriod"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">SURFACE TEMP</span>
+                <span class="info-value" id="infoTemp"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">MOONS</span>
+                <span class="info-value" id="infoMoons"></span>
+            </div>
+        </div>
+        <div class="info-fact" id="infoFact"></div>
+    </div>
+ 
+    <div class="hud-bottom">
+        <div class="hud-item">
+            <span class="hud-label">PLANETS</span>
+            <span class="hud-value">8</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">STAR</span>
+            <span class="hud-value">SOL</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">GALAXY</span>
+            <span class="hud-value">MILKY WAY</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">STATUS</span>
+            <span class="hud-value active">ACTIVE</span>
+        </div>
+    </div>
+ 
+    <button class="pause-btn" id="pauseBtn">⏸ PAUSE</button>
+ 
+    <script src="app.js"></script>
+</body>
+</html>
